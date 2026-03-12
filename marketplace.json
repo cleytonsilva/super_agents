@@ -1,0 +1,47 @@
+{
+  "name": "super-agents",
+  "owner": {
+    "name": "OpenClaw Community",
+    "email": "community@openclaw.ai"
+  },
+  "metadata": {
+    "description": "Multi-agent development team - Orchestrator, Frontend Architect, UI Designer, Backend Engineer, SEO Specialist, and Security Auditor working together",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "super-agents-fullstack",
+      "description": "Complete multi-agent team for full-stack development. Includes orchestrator, frontend, backend, design, SEO, and security agents that work together.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/orchestrator",
+        "./skills/frontend-architect",
+        "./skills/ui-designer",
+        "./skills/backend-engineer",
+        "./skills/seo-specialist",
+        "./skills/security-auditor"
+      ]
+    },
+    {
+      "name": "super-agents-frontend",
+      "description": "Frontend-focused agent team: UI Designer + Frontend Architect for building beautiful interfaces",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ui-designer",
+        "./skills/frontend-architect"
+      ]
+    },
+    {
+      "name": "super-agents-backend",
+      "description": "Backend-focused agent team: Backend Engineer + Security Auditor for building secure APIs",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/backend-engineer",
+        "./skills/security-auditor"
+      ]
+    }
+  ]
+}

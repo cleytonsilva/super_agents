@@ -1,0 +1,42 @@
+{
+  "name": "super-agents",
+  "version": "1.0.0",
+  "description": "Multi-agent development team for Claude Code - Orchestrator, Frontend, Backend, Design, SEO, and Security agents",
+  "main": "index.js",
+  "bin": {
+    "super-agents": "./bin/install.js",
+    "super-agents-install": "./bin/install.js"
+  },
+  "scripts": {
+    "postinstall": "node ./bin/postinstall.js"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "agents",
+    "ai-agents",
+    "skills",
+    "multi-agent",
+    "fullstack",
+    "frontend",
+    "backend",
+    "seo",
+    "security"
+  ],
+  "author": "OpenClaw Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/super-agents"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "marketplace.json",
+    "README.md",
+    "INSTALL.md"
+  ]
+}

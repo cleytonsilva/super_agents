@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "workflows": [
+    {
+      "id": "fullstack-app",
+      "name": "Full-Stack Application",
+      "description": "Criar aplicação completa do zero com todos os agentes",
+      "trigger": "manual",
+      "agents": ["orchestrator", "backend-engineer", "ui-designer", "frontend-architect", "seo-specialist", "security-auditor"],
+      "steps": [
+        {"id": "plan", "agent": "orchestrator", "task": "Analise requisitos e crie plano de desenvolvimento.", "outputs": ["plan.md"]},
+        {"id": "backend", "agent": "backend-engineer", "depends_on": ["plan"], "task": "Implemente API com autenticação.", "outputs": ["api/"]},
+        {"id": "design", "agent": "ui-designer", "depends_on": ["plan"], "task": "Crie design system.", "outputs": ["design/"]},
+        {"id": "frontend", "agent": "frontend-architect", "depends_on": ["backend", "design"], "task": "Implemente interface.", "outputs": ["frontend/"]},
+        {"id": "seo", "agent": "seo-specialist", "depends_on": ["frontend"], "task": "Otimize SEO."},
+        {"id": "security", "agent": "security-auditor", "depends_on": ["backend", "frontend"], "task": "Audite segurança.", "outputs": ["security-report.md"]}
+      ]
+    },
+    {
+      "id": "landing-page",
+      "name": "Landing Page",
+      "description": "Criar landing page otimizada",
+      "trigger": "manual",
+      "agents": ["ui-designer", "frontend-architect", "seo-specialist"],
+      "steps": [
+        {"id": "design", "agent": "ui-designer", "task": "Crie design da landing page.", "outputs": ["design/"]},
+        {"id": "implement", "agent": "frontend-architect", "depends_on": ["design"], "task": "Implemente landing page responsiva.", "outputs": ["index.html"]},
+        {"id": "optimize", "agent": "seo-specialist", "depends_on": ["implement"], "task": "Otimize SEO e performance."}
+      ]
+    },
+    {
+      "id": "api-rest",
+      "name": "REST API",
+      "description": "Criar API RESTful com autenticação",
+      "trigger": "manual",
+      "agents": ["backend-engineer", "security-auditor"],
+      "steps": [
+        {"id": "api", "agent": "backend-engineer", "task": "Implemente API REST com JWT.", "outputs": ["api/"]},
+        {"id": "audit", "agent": "security-auditor", "depends_on": ["api"], "task": "Audite segurança da API.", "outputs": ["security-report.md"]}
+      ]
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "description": "Revisar código e identificar problemas",
+      "trigger": "manual",
+      "agents": ["security-auditor", "backend-engineer", "frontend-architect"],
+      "steps": [
+        {"id": "security", "agent": "security-auditor", "task": "Verifique vulnerabilidades.", "outputs": ["security-report.md"]},
+        {"id": "backend-review", "agent": "backend-engineer", "task": "Revise código backend."},
+        {"id": "frontend-review", "agent": "frontend-architect", "task": "Revise código frontend."}
+      ]
+    }
+  ]
+}
